@@ -1,0 +1,7 @@
+aact:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/aact.duckdb
+      threads: 4

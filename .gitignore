@@ -1,0 +1,13 @@
+# data (large, downloaded separately)
+data/
+
+# python
+.venv/
+__pycache__/
+
+# dbt build output
+aact/target/
+aact/logs/
+aact/dbt_packages/
+aact/.user.yml
+logs/

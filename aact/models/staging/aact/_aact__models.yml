@@ -1,0 +1,68 @@
+models:
+  # -- one row per trial: test nct_id is unique and not null
+  - name: stg_aact__studies
+    description: One row per registered trial.
+    columns:
+      - name: nct_id
+        description: ClinicalTrials.gov trial identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: overall_status
+        description: Current recruitment status (source of the target).
+        data_tests:
+          - not_null
+
+  - name: stg_aact__eligibilities
+    description: One row per trial; eligibility criteria text.
+    columns:
+      - name: nct_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_aact__designs
+    description: One row per trial; study design attributes.
+    columns:
+      - name: nct_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_aact__calculated_values
+    description: One row per trial; AACT-derived values.
+    columns:
+      - name: nct_id
+        data_tests:
+          - unique
+          - not_null
+
+  # -- many rows per trial: nct_id repeats, test not null only
+  - name: stg_aact__sponsors
+    description: One row per sponsor or collaborator per trial.
+    columns:
+      - name: nct_id
+        data_tests:
+          - not_null
+
+  - name: stg_aact__facilities
+    description: One row per site per trial.
+    columns:
+      - name: nct_id
+        data_tests:
+          - not_null
+
+  - name: stg_aact__conditions
+    description: One row per condition per trial.
+    columns:
+      - name: nct_id
+        data_tests:
+          - not_null
+
+  - name: stg_aact__interventions
+    description: One row per intervention per trial.
+    columns:
+      - name: nct_id
+        data_tests:
+          - not_null

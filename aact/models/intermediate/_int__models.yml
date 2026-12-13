@@ -1,0 +1,40 @@
+models:
+  # -- aggregated to trial grain: nct_id is unique and not null
+  - name: int_facilities_aggregated_to_trials
+    description: Site counts and country list, one row per trial.
+    columns:
+      - name: nct_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_conditions_aggregated_to_trials
+    description: Condition count and list, one row per trial.
+    columns:
+      - name: nct_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_interventions_aggregated_to_trials
+    description: Intervention counts and type list, one row per trial.
+    columns:
+      - name: nct_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_sponsors_aggregated_to_trials
+    description: Lead sponsor and collaborator summary, one row per trial.
+    columns:
+      - name: nct_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: lead_sponsor_class
+        description: Agency class of the lead sponsor (~992 missing in AACT).
+        data_tests:
+          - not_null:
+              config:
+                severity: warn

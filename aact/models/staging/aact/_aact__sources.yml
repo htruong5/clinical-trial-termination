@@ -1,0 +1,16 @@
+sources:
+  - name: aact
+    description: Raw AACT flat files from ClinicalTrials.gov (pipe-delimited).
+    meta:
+      external_location: >-
+        read_csv('../data/raw/aact/{name}.txt', delim='|', header=true,
+        all_varchar=true, quote='"', escape='"')
+    tables:
+      - name: studies
+      - name: sponsors
+      - name: interventions
+      - name: facilities
+      - name: eligibilities
+      - name: designs
+      - name: conditions
+      - name: calculated_values

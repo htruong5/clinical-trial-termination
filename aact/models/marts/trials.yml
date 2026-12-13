@@ -1,0 +1,34 @@
+models:
+  - name: trials
+    description: >-
+      One row per trial with target label and features.
+      Leakage fields excluded.
+    columns:
+      - name: nct_id
+        description: ClinicalTrials.gov trial identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status_group
+        description: stopped / withdrawn / finished / running / excluded.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - stopped
+                  - withdrawn
+                  - finished
+                  - running
+                  - excluded
+
+      - name: is_terminated
+        description: >-
+          1 = terminated, 0 = completed, NULL = no label.
+          Withdrawn excluded (sites removed from registry).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
